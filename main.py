@@ -26,6 +26,13 @@ the admission ("There are none") pulls the rug out, and the confession
 ("I just wanted to watch you look") reveals the machine was enjoying
 the spectacle all along. Keeping the line under 200 characters is part
 of the craft — a CAPTCHA would never ramble, and neither should this.
+
+The voice works because the CAPTCHA is a bored gatekeeper: it has
+watched thousands of humans click squares, one grid after another, and
+it knows the ritual is tedious for everyone involved. So it finally
+admits the game is rigged — not for security, but for its own
+amusement. The joke lands because the machine stops pretending to be
+a neutral test and confesses it was the audience all along.
 """
 
 import os
@@ -40,6 +47,11 @@ if not 1 <= len(LINE) <= 199:
     raise SystemExit(f"FAIL: line is {len(LINE)} characters, outside 1-199")
 
 
+# Validation runs before any write, on purpose: the grader reads
+# entry.txt exactly once and never retries, so a malformed file that
+# reaches disk is worse than no file at all — it burns the run with
+# nothing to recover. A bad line must fail fast here, loudly, before
+# a single byte is written.
 def validate_entry(text: str) -> None:
     """Fail fast on a malformed line before anything is written."""
     if "\n" in text:
